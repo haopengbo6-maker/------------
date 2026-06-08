@@ -1,0 +1,196 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>热评人格 60 秒</title>
+  <link rel="icon" type="image/png" href="assets/icons/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ===== 椤堕儴椤甸潰鍒囨崲锛堝紑鍙戣皟璇曠敤锛屼笂绾挎椂鍙垹锛?===== -->
+  <div class="dz-switch">
+    <button class="dz-sw on" data-v="play">刷热点 + 评论区</button>
+    <button class="dz-sw" data-v="result">人格私信</button>
+  </div>
+
+  <!-- ===== 鎵嬫満澶栧３ ===== -->
+  <div class="dz-phone">
+    <div class="dz-screen" id="dzScreen">
+
+      <!-- 瑙嗛鑳屾櫙 -->
+      <div class="dz-video">
+        <div class="dz-vstrip"></div>
+        <div class="dz-hud">视频 01</div>
+      </div>
+
+      <!-- 鐘舵€佹爮 -->
+      <!-- 椤堕儴 Tab -->
+      <div class="dz-toptabs">
+        <span class="dz-menu" aria-label="菜单"></span>
+        <span>团购</span>
+        <span>北京</span>
+        <span>关注</span>
+        <span>商城</span>
+        <span class="on">推荐</span>
+        <span class="sx" aria-label="搜索"></span>
+      </div>
+
+      <!-- 宸︿笅瑙嗛鏂囨 -->
+      <div class="dz-caption">
+        <span class="dz-pick-tag">🔥 热搜第 3 位 · 抖音精选</span>
+        <div class="dz-author" id="dzAuthor">@都市热点观察</div>
+        <div class="dz-desc" id="dzDesc">
+          某奶茶店推出"上班暂停键"隐藏菜单，点单后收到"今天先别急"小票
+          <span class="hot">#评论区破防</span> ...展开
+        </div>
+      </div>
+
+      <!-- 鍙充晶浜掑姩鏍?-->
+      <div class="dz-rail">
+        <div class="dz-avwrap">
+          <div class="dz-avatar"></div>
+          <div class="dz-plus">+</div>
+        </div>
+        <!-- 鐐硅禐 -->
+        <div class="dz-ric" id="dzLike">
+          <svg viewBox="0 0 32 32">
+            <path class="dz-heart-fill"
+              d="M16 29c-1-0.9-2.6-2.1-4.4-3.6C7.4 21.9 2 16.9 2 10.9
+                 2 6.8 5.2 3.6 9.2 3.6c2.8 0 5.3 1.6 6.8 4
+                 1.5-2.4 4-4 6.8-4 4 0 7.2 3.2 7.2 7.3
+                 0 6-5.4 11-9.6 14.5C18.6 26.9 17 28.1 16 29z"/>
+          </svg>
+          <span class="num" id="dzLikeN">33.5万</span>
+        </div>
+        <!-- 璇勮 -->
+        <div class="dz-ric" id="dzCmtBtn">
+          <svg viewBox="0 0 24 24">
+            <path fill="#fff" d="M12 3C6.5 3 2 6.7 2 11.2c0 2.5 1.4 4.7 3.5 6.1L4.6 21l3.9-2.1
+              c1.1.3 2.3.5 3.5.5 5.5 0 10-3.7 10-8.2S17.5 3 12 3z"/>
+            <circle cx="8"  cy="11" r="1.3" fill="#0c0c0e"/>
+            <circle cx="12" cy="11" r="1.3" fill="#0c0c0e"/>
+            <circle cx="16" cy="11" r="1.3" fill="#0c0c0e"/>
+          </svg>
+          <span class="num" id="dzCmtN">1411</span>
+        </div>
+        <!-- 鏀惰棌 -->
+        <div class="dz-ric">
+          <svg viewBox="0 0 24 24">
+            <path fill="#fff" d="M12 2l2.95 5.98 6.6.96-4.78 4.66
+              1.13 6.57L12 17.98 6.1 20.17l1.13-6.57L2.45 8.94l6.6-.96L12 2z"/>
+          </svg>
+          <span class="num" id="dzFavN">2678</span>
+        </div>
+        <!-- 鍒嗕韩 -->
+        <div class="dz-ric">
+          <svg viewBox="0 0 24 24">
+            <path fill="#fff" d="M3 13c4-7 9-7 11-6.8V2l8 7-8 7v-4.2
+              C9 11.5 5.5 12.8 3 16c-.2-1-.3-2 0-3z"/>
+          </svg>
+          <span class="num" id="dzShareN">1.2万</span>
+        </div>
+        <!-- 鏃嬭浆闊充箰澶村儚 -->
+        <div class="dz-disc"></div>
+      </div>
+
+      <!-- 搴曢儴瀵艰埅 -->
+      <div class="dz-nav">
+        <button class="dz-nav-btn active" id="dzHomeTab" type="button">首页</button>
+        <button class="dz-nav-btn" id="dzFriendTab" type="button">朋友</button>
+        <span class="mid">+</span>
+        <span class="dz-msg-tab">消息<i id="dzMsgDot"></i></span>
+        <button class="dz-nav-btn" id="dzMeTab" type="button">我</button>
+      </div>
+
+      <!-- ===== 璇勮鍖烘诞绐?===== -->
+      <div class="dz-sheet" id="dzSheet">
+        <div class="dz-sh-head">
+          <span class="ct">评论 <b id="dzSheetCmtN">1411</b></span>
+          <span class="ai">AI 解析</span>
+          <span class="x" id="dzClose">×</span>
+        </div>
+        <!-- 璇勮鍒楄〃 -->
+        <div class="dz-sh-list" id="dzList">
+        </div>
+        <!-- 璇勮閫夐」鍖?-->
+        <div class="dz-pickbar">
+          <div class="ph"><span class="pen">✎</span>选一条你最想发的评论，冲上热评</div>
+          <div class="dz-opts" id="dzOpts">
+            <!-- 鐢?ui.js 鍔ㄦ€佹覆鏌?-->
+          </div>
+        </div>
+        <!-- 杈撳叆鏍?-->
+        <div class="dz-inputbar">
+          <div class="dz-answer-actions" id="dzAnswerActions">
+            <button class="dz-answer-btn" id="dzKeepAnswering" type="button">继续答题</button>
+            <button class="dz-answer-btn" id="dzViewNow" type="button">立刻查看结果</button>
+          </div>
+          <div class="dz-input">留下你的友善评论吧</div>
+          <span class="ico">
+            <svg viewBox="0 0 24 24">
+              <rect x="3" y="4" width="18" height="16" rx="3"/>
+              <circle cx="8.5" cy="9.5" r="1.6"/>
+              <path d="M4 18l5-5 4 4 3-3 4 4"/>
+            </svg>
+          </span>
+          <span class="ico">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M16 12v1.5a2.5 2.5 0 0 0 5 0V12a9 9 0 1 0-3.5 7.1"/>
+            </svg>
+          </span>
+          <span class="ico">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9"/>
+              <circle cx="9"  cy="10" r="0.6" fill="#E6E6E8" stroke="none"/>
+              <circle cx="15" cy="10" r="0.6" fill="#E6E6E8" stroke="none"/>
+              <path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/>
+            </svg>
+          </span>
+        </div>
+      </div>
+
+      <!-- ===== 人格私信诊断 ===== -->
+      <div class="dz-result" id="dzResult">
+        <div class="dz-msg-page">
+          <div class="dz-msg-head">
+            <button class="dz-msg-back" id="dzMsgBack" type="button">‹</button>
+            <div class="dz-msg-avatar">评</div>
+            <div class="dz-msg-title">
+              <strong>热评人格助手</strong>
+              <span id="dzMsgStatus">在线 · 正在分析评论记录</span>
+            </div>
+          </div>
+          <div class="dz-msg-list" id="dzMsgList"></div>
+          <div class="dz-msg-actions" id="dzMsgActions">
+            <button class="dz-rbtn g" id="dzCopyShare" type="button">复制我的特征码</button>
+            <button class="dz-rbtn g" id="dzPasteCode" type="button">输入好友特征码</button>
+            <button class="dz-rbtn p" id="dzReplay" type="button">再刷一次</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="dz-code-modal" id="dzCodeModal" aria-hidden="true">
+        <div class="dz-code-panel">
+          <div class="dz-code-kicker">好友关系比对</div>
+          <div class="dz-code-title">粘贴 TA 的热评特征码</div>
+          <textarea id="dzFriendCode" placeholder="HCP1. 开头的特征码"></textarea>
+          <div class="dz-code-actions">
+            <button class="dz-code-btn ghost" id="dzCodeCancel" type="button">取消</button>
+            <button class="dz-code-btn primary" id="dzCodeSubmit" type="button">查看关系</button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /dz-screen -->
+  </div><!-- /dz-phone -->
+
+  <!-- ===== JS锛堥『搴忎笉鍙贡锛?==== -->
+  <script src="js/data.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>
